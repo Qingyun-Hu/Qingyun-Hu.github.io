@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Qingyun Hu</title>
-<meta name="claude:search" content="A personal homepage for a physicist working on integrated modelling of tokamak plasmas and scientific software. It opens with a drawn tokamak cross-section showing nested magnetic flux surfaces, then a featured journal paper with its key results as bars, other projects, and skills. Looks like an illustrated academic portfolio or researcher homepage.">
+<meta name="claude:search" content="A personal homepage for a physicist working on integrated modelling of tokamak plasmas and scientific software. It opens with a drawn tokamak cross-section showing nested magnetic flux surfaces, then two journal papers, one with its key results as bars and one with the plasma scenarios modelled, other projects, and skills. Looks like an illustrated academic portfolio or researcher homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -58,6 +58,11 @@ svg.tok text{font:500 15px Inter,system-ui,sans-serif;fill:var(--deepmute)}
 .bar i{display:block;height:12px;border-radius:6px;background:var(--acc)}
 .bar s{display:block;height:12px;border-radius:6px;background:var(--pale);overflow:hidden;text-decoration:none}
 .note{font-size:14px;color:var(--mute);margin-top:18px}
+.res2{margin-top:clamp(40px,6vw,72px);padding-top:clamp(32px,5vw,56px);border-top:1px solid var(--line)}
+.scen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.scen div{background:var(--pale);border-radius:10px;padding:16px 12px;text-align:center}
+.scen b{display:block;font-family:Literata,Georgia,serif;font-size:clamp(26px,3.4vw,36px);line-height:1.1;color:var(--acc);font-weight:600}
+.scen span{display:block;font-size:14px;color:var(--mute);margin-top:4px}
 .alt{background:var(--pale)}
 .alt .card{background:var(--bg)}
 /* projects */
@@ -96,9 +101,9 @@ footer a{color:var(--deepink)}
   <div class="hgrid">
    <div>
     <h1>Integrated modelling of fusion plasmas</h1>
-    <p class="lede">I'm <strong>Qingyun Hu</strong>, a physics PhD researcher at the <strong>University of Milano-Bicocca</strong> and the Institute for Plasma Science and Technology (ISTP-CNR), Milan. I study core transport and impurity seeding in <strong>JET</strong> tokamak plasmas, comparing experiments with integrated transport modelling, within EUROfusion. I write scientific code that is tested against theory, documented and reproducible.</p>
+    <p class="lede">I'm <strong>Qingyun Hu</strong>, a physics PhD researcher at the <strong>University of Milano-Bicocca</strong> and the Institute for Plasma Science and Technology (ISTP-CNR), Milan. I study core transport and impurity seeding in <strong>JET</strong> tokamak plasmas, comparing experiments with integrated transport modelling, and I model plasma scenarios for the Divertor Tokamak Test facility (DTT), within EUROfusion. I write scientific code that is tested against theory, documented and reproducible.</p>
     <div class="btns">
-     <a class="btn primary" href="https://doi.org/10.1088/1361-6587/ae68bd">Read my paper</a>
+     <a class="btn primary" href="#research">Publications</a>
      <a class="btn" href="https://github.com/Qingyun-Hu">GitHub profile</a>
      <a class="btn" href="https://orcid.org/0009-0008-4764-7641">ORCID</a>
     </div>
@@ -122,6 +127,20 @@ footer a{color:var(--deepink)}
    <div class="big"><b>+77%</b><span>central pressure with neon seeding, after accounting for the small differences in heating power</span></div>
    <div class="bars" id="bars"></div>
    <p class="note">Neon also broadens the pedestal, raising edge electron and ion temperatures while lowering edge density. Turbulence spectra from TGLF show the core gain comes from reduced ITG/TEM turbulence.</p>
+  </div>
+ </div>
+ <div class="wrap res2">
+  <div>
+   <div class="kicker">Publication · 2026 · open access · co-author</div>
+   <h2>The Divertor Tokamak Test facility research plan</h2>
+   <p class="cite">G Giruzzi, P Martin, C Angioni <i>et al</i>, including <b>Q Y Hu</b>. <i>Nucl. Fusion</i> <b>66</b> 116017 (2026). <a href="https://doi.org/10.1088/1741-4326/ae7a8d">doi:10.1088/1741-4326/ae7a8d</a></p>
+   <p>DTT is a superconducting tokamak under construction at the ENEA site in Frascati, Italy. Its main mission is to develop credible solutions for heat and particle exhaust in future fusion reactors, in a core-edge integrated approach. This paper sets out its research plan, written by an international team.</p>
+   <p>My contribution was the integrated modelling, with the <b>JINTRAC</b> code, of DTT scenarios A, A*, C and E, and of the hybrid and advanced tokamak scenarios.</p>
+   <a class="link" href="https://doi.org/10.1088/1741-4326/ae7a8d">Read the paper →</a>
+  </div>
+  <div>
+   <div class="kicker">Scenarios I modelled with JINTRAC</div>
+   <div class="scen" id="scen"></div>
   </div>
  </div>
 </section>
@@ -175,6 +194,8 @@ const parts = [
 ];
 document.getElementById("bars").innerHTML = '<div class="kicker" style="margin:0">Where the improvement comes from</div>' + parts.map(([k, v, t]) =>
   `<div class="bar"><div><span>${k}</span><b>${t}</b></div><s><i style="width:${v}%"></i></s></div>`).join("");
+const scen = [["A","Scenario A"],["A*","Scenario A*"],["C","Scenario C"],["E","Scenario E"],["Hybrid","scenario"],["AT","advanced tokamak"]];
+document.getElementById("scen").innerHTML = scen.map(([k, t]) => `<div><b>${k}</b><span>${t}</span></div>`).join("");
 const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById("cards").innerHTML = projects.map(p =>
   `<article class="card"><h3>${esc(p.t)}</h3><div class="tags">${esc(p.tags)}</div><p>${esc(p.d)}</p><a href="${p.url}">View repository →</a></article>`).join("");
