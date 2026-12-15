@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Qingyun Hu</title>
-<meta name="claude:search" content="A personal homepage for a physicist working on integrated modelling of tokamak plasmas and scientific software. It opens with a drawn tokamak cross-section showing nested magnetic flux surfaces, then two journal papers, one with its key results as bars and one with the plasma scenarios modelled, other projects, and skills. Looks like an illustrated academic portfolio or researcher homepage.">
+<meta name="claude:search" content="A personal homepage for a physicist working on integrated modelling of tokamak plasmas and scientific software. It opens with a drawn tokamak cross-section showing nested magnetic flux surfaces, then two journal papers, one with its key results as bars and one with the plasma scenarios modelled, and a simulation database with heating power bars, other projects, and skills. Looks like an illustrated academic portfolio or researcher homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -63,6 +63,10 @@ svg.tok text{font:500 15px Inter,system-ui,sans-serif;fill:var(--deepmute)}
 .scen div{background:var(--pale);border-radius:10px;padding:16px 12px;text-align:center}
 .scen b{display:block;font-family:Literata,Georgia,serif;font-size:clamp(26px,3.4vw,36px);line-height:1.1;color:var(--acc);font-weight:600}
 .scen span{display:block;font-size:14px;color:var(--mute);margin-top:4px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px}
+.flow span{background:var(--pale);border-radius:8px;padding:8px 12px;font-size:14.5px;font-weight:500}
+.flow i{color:var(--acc);font-style:normal;font-weight:600}
+.bar small{display:block;color:var(--mute);font-size:14px;margin-top:4px}
 .alt{background:var(--pale)}
 .alt .card{background:var(--bg)}
 /* projects */
@@ -143,6 +147,20 @@ footer a{color:var(--deepink)}
    <div class="scen" id="scen"></div>
   </div>
  </div>
+ <div class="wrap res2">
+  <div>
+   <div class="kicker">Data infrastructure · 2025</div>
+   <h2>An IMAS scenario database for DTT</h2>
+   <p>I stored my JINTRAC (JETTO) simulations of DTT scenarios A, A*, C and E in the <b>IMAS</b> data format used by ITER, with the equilibrium, core profiles, sources, transport, NTM and summary data for each run. I then registered them in a <b>SimDB</b> scenario database, where others can search runs by plasma current, field, heating power and description through a web dashboard, and push or pull them from the command line.</p>
+   <p>To make the data usable by the wider team, I wrote a guide to reading it with IMASViz, ITER's scenario plotting and IDS tools, and IMAS-Python.</p>
+   <div class="flow" id="flow"></div>
+  </div>
+  <div>
+   <div class="kicker">Runs in the database: total heating power</div>
+   <div class="bars" id="runs"></div>
+   <p class="note">Scenario A has two runs; the second uses a narrower ECRH deposition profile.</p>
+  </div>
+ </div>
 </section>
 
 <section class="band alt" id="projects">
@@ -180,7 +198,7 @@ const projects = [
    d:"Worked exercises on NumPy, SciPy, Matplotlib, Numba, multiprocessing, packaging, testing and profiling."}
 ];
 const skills = [
-  ["Plasma modelling","JINTRAC and ASTRA integrated modelling, TGLF-SAT2 turbulent transport, FACIT and NCLASS neoclassical transport, IMAS-Python, JET experimental data analysis"],
+  ["Plasma modelling","JINTRAC and ASTRA integrated modelling, TGLF-SAT2 turbulent transport, FACIT and NCLASS neoclassical transport, IMAS data (IMAS-Python, IMASViz, IDStools), SimDB, JET experimental data analysis"],
   ["Machine learning","Active learning"],
   ["Languages","Python, LaTeX, Mathematica, Bash"],
   ["Numerical methods","Finite differences, stability analysis, ODE/PDE solvers, interpolation, fitting, root finding"],
@@ -196,6 +214,16 @@ document.getElementById("bars").innerHTML = '<div class="kicker" style="margin:0
   `<div class="bar"><div><span>${k}</span><b>${t}</b></div><s><i style="width:${v}%"></i></s></div>`).join("");
 const scen = [["A","Scenario A"],["A*","Scenario A*"],["C","Scenario C"],["E","Scenario E"],["Hybrid","scenario"],["AT","advanced tokamak"]];
 document.getElementById("scen").innerHTML = scen.map(([k, t]) => `<div><b>${k}</b><span>${t}</span></div>`).join("");
+const runs = [
+  ["Scenario A", "2 MA, 3 T", "7.2 MW ECRH", 7.2],
+  ["Scenario A*", "2 MA, 6 T", "7.2 MW ECRH + 1.5 MW ICRH", 8.7],
+  ["Scenario C", "4 MA, 6 T", "16 MW ECRH + 4.75 MW ICRH", 20.75],
+  ["Scenario E", "5.5 MA, 6 T", "32 MW ECRH + 9.5 MW ICRH + 10 MW NBI", 51.5]
+];
+document.getElementById("runs").innerHTML = runs.map(([k, ip, h, p]) =>
+  `<div class="bar"><div><span>${k} · ${ip}</span><b>${p} MW</b></div><s><i style="width:${(p / 51.5 * 100).toFixed(1)}%"></i></s><small>${h}</small></div>`).join("");
+document.getElementById("flow").innerHTML = ["JINTRAC runs", "IMAS data", "SimDB", "IMAS-Python"]
+  .map(t => `<span>${t}</span>`).join("<i>→</i>");
 const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById("cards").innerHTML = projects.map(p =>
   `<article class="card"><h3>${esc(p.t)}</h3><div class="tags">${esc(p.tags)}</div><p>${esc(p.d)}</p><a href="${p.url}">View repository →</a></article>`).join("");
